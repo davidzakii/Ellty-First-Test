@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./main.css" />
+    <title>Ellty Front End Task</title>
+  </head>
+  <body>
+    <div class="box">
+      <div class="checkbox-item">
+        <label for="allPages">All pages</label>
+        <input type="checkbox" id="allPages" name="pages" value="All" />
+      </div>
+      <div class="centering"><div class="line-drop-down"></div></div>
+      <div class="pages-container">
+        <div class="checkbox-item">
+          <label for="page1">Page 1</label>
+          <input type="checkbox" id="page1" name="pages" value="page1" />
+        </div>
+        <div class="checkbox-item">
+          <label for="page2">Page 2</label>
+          <input type="checkbox" id="page2" name="pages" value="page2" />
+        </div>
+        <div class="checkbox-item">
+          <label for="page3">Page 3</label>
+          <input type="checkbox" id="page3" name="pages" value="page3" />
+        </div>
+        <div class="checkbox-item">
+          <label for="page4">Page 4</label>
+          <input type="checkbox" id="page4" name="pages" value="page4" />
+        </div>
+      </div>
+      <div class="centering"><div class="line-drop-down"></div></div>
+      <div class="centering btn-padding">
+        <button class="done-btn">Done</button>
+      </div>
+    </div>
+  </body>
+  <script>
+    const allPages = document.getElementById("allPages");
+    const pages = document.querySelectorAll(
+      ".pages-container input[type='checkbox']"
+    );
+
+    allPages.addEventListener("change", () => {
+      pages.forEach((page) => (page.checked = allPages.checked));
+    });
+
+    function getSelectedPages() {
+      const selected = [];
+      pages.forEach((page) => {
+        if (page.checked) selected.push(page.value);
+      });
+      return selected;
+    }
+
+    document.querySelector(".done-btn").addEventListener("click", () => {
+      alert("Selected pages: " + getSelectedPages().join(", "));
+    });
+  </script>
+</html>
